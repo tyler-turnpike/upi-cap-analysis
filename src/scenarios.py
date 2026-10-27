@@ -1,0 +1,105 @@
+"""Cap scenario maths: a capped app keeps only the growth of its existing users."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pandas as pd
+
+CAP_SHARE = 0.30
+FREEZE_START = "2027-01"  # first month with no new-user onboarding
+GROWTH_WINDOW = 12  # months used to estimate market growth g_m
+CENTRAL_GE_RATIO = 0.5  # central case: existing users grow at half the market rate
+MODERATED_MONTHS = 6  # SOP: NPCI may allow up to 6 months of moderated onboarding ...
+MODERATED_RATE = 0.5  # ... at up to 50% of the normal rate
+TREND_MONTHS = 24  # window for the no-cap linear trend
+SLOW_MONTHS = 12  # H4: a fall to the cap that takes longer than this counts as slow
+G_E_GRID = (0.0, 0.005, 0.010, 0.015, 0.020)  # existing-user growth per month
+G_M_GRID = (0.015, 0.020, 0.025, 0.030)  # market growth per month (the estimate is added)
+MAX_MONTHS = 600
+
+
+def median_growth(total: pd.Series, months: int = GROWTH_WINDOW) -> float:
+    """Median month-on-month growth rate over the last `months` months."""
+    return float(total.pct_change().iloc[-months:].median())
+
+
+def share_path(s0: float, g_e: float, g_m: float, months: int) -> np.ndarray:
+    """Share after t = 0..months months of freeze: s0 * ((1 + g_e) / (1 + g_m)) ** t."""
+    t = np.arange(months + 1)
+    return s0 * ((1 + g_e) / (1 + g_m)) ** t
+
+
+def months_to_cap(s0: float, g_e: float, g_m: float, cap: float = CAP_SHARE) -> float:
+    """Closed form: ln(cap / s0) / ln((1 + g_e) / (1 + g_m)); inf if the share never falls."""
+    if s0 <= cap:
+        return 0.0
+    ratio = (1 + g_e) / (1 + g_m)
+    if ratio >= 1:
+        return math.inf
+    return math.log(cap / s0) / math.log(ratio)
+
+
+def moderated_growth(g_e: float, g_normal: float, rate: float = MODERATED_RATE) -> float:
+    """Growth while onboarding runs at `rate` of normal: existing users plus part of the new ones."""
+    return g_e + rate * max(g_normal - g_e, 0.0)
+
+
+def simulate_months_to_cap(
+    s0: float,
+    g_e: float,
+    g_m: float,
+    cap: float = CAP_SHARE,
+    g_normal: float | None = None,
+    moderated_months: int = 0,
+    max_months: int = MAX_MONTHS,
+) -> int | None:
+    """Month-by-month loop: first whole month in which the share is at or below the cap."""
+    if s0 <= cap:
+        return 0
+    app, market = s0, 1.0
+    for month in range(1, max_months + 1):
+        moderated = g_normal is not None and month <= moderated_months
+        app *= 1 + (moderated_growth(g_e, g_normal) if moderated else g_e)
+        market *= 1 + g_m
+        if app / market <= cap:
+            return month
+    return None
+
+
+def moderated_path(s0: float, g_e: float, g_m: float, g_normal: float, months: int, moderated_months: int = MODERATED_MONTHS) -> np.ndarray:
+    """Share path with a moderated-onboarding phase before the full freeze."""
+    t = np.arange(1, months + 1)
+    growth = np.where(t <= moderated_months, moderated_growth(g_e, g_normal), g_e)
+    app = s0 * np.concatenate([[1.0], np.cumprod(1 + growth)])
+    market = (1 + g_m) ** np.arange(months + 1)
+    return app / market
+
+
+def scenario_grid(s0: float, g_e_values: list[float], g_m_values: list[float]) -> pd.DataFrame:
+    """Months to reach the cap for each pair; rows are g_e, columns are g_m."""
+    rows = [[months_to_cap(s0, g_e, g_m) for g_m in g_m_values] for g_e in g_e_values]
+    return pd.DataFrame(rows, index=list(g_e_values), columns=list(g_m_values))
+
+
+def linear_trend(series: pd.Series, months: int = TREND_MONTHS) -> tuple[float, float]:
+    """Slope (points per month) and intercept of a straight line through the last `months` values."""
+    y = series.dropna().iloc[-months:]
+    slope, intercept = np.polyfit(np.arange(len(y)), y.to_numpy(), 1)
+    return float(slope), float(intercept)
+
+
+def trend_months_to_level(series: pd.Series, level: float, months: int = TREND_MONTHS) -> float:
+    """Months after the last observation until the fitted trend reaches `level` (inf if never)."""
+    slope, intercept = linear_trend(series, months)
+    last_fit = intercept + slope * (min(months, series.dropna().size) - 1)
+    if last_fit <= level:
+        return 0.0
+    if slope >= 0:
+        return math.inf
+    return (level - last_fit) / slope
+
+
+def add_months(month: str | pd.Timestamp, n: float) -> pd.Timestamp:
+    """The month that lies `n` whole months (rounded up) after `month`."""
+    return pd.Timestamp(month) + pd.DateOffset(months=math.ceil(n))
