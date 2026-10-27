@@ -1,0 +1,180 @@
+{
+  "data": {
+    "first_month": "Jun 2020",
+    "last_month": "Sep 2026",
+    "months": 76,
+    "apps": 147,
+    "bank_apps": 58,
+    "raw_spellings": 344,
+    "listed_total_bn_latest": 23.93,
+    "national_total_bn_latest": 24.07,
+    "national_vs_listed_gap_pct_range": [
+      -2.27,
+      2.53
+    ],
+    "checks": 13,
+    "checks_passed": 5,
+    "dispatch_matched": 112,
+    "dispatch_compared": 112,
+    "news_matched": 41,
+    "news_compared": 41
+  },
+  "concentration": {
+    "latest_month": "Sep 2026",
+    "volume_share_pct": {
+      "PhonePe": 45.57,
+      "Google Pay": 32.23,
+      "Paytm": 8.12,
+      "Navi": 4.76,
+      "super.money": 1.69
+    },
+    "value_share_pct": {
+      "PhonePe": 47.66,
+      "Google Pay": 33.71,
+      "Paytm": 6.98
+    },
+    "rolling_share_pct": {
+      "PhonePe": 45.86,
+      "Google Pay": 32.39,
+      "Paytm": 8.09
+    },
+    "points_above_cap": {
+      "PhonePe": 15.86,
+      "Google Pay": 2.39
+    },
+    "months_above_cap": {
+      "PhonePe": 74,
+      "Google Pay": 74
+    },
+    "months_tracked": 74,
+    "hhi": 3211,
+    "hhi_peak": 3905,
+    "hhi_peak_month": "May 2024",
+    "hhi_first": 3452,
+    "hhi_value": 3468,
+    "hhi_third_party": 3414,
+    "hhi_national_base": 3176,
+    "equivalent_firms": 3.11,
+    "cr2": 77.8,
+    "cr3": 85.92,
+    "cr4": 90.68,
+    "cr2_peak": 86.8,
+    "cr2_peak_month": "May 2024",
+    "others_bucket_max_share_pct": 0.052,
+    "brief_check": {
+      "month": "Sep 2026",
+      "PhonePe share, %": 45.57,
+      "Google Pay share, %": 32.23,
+      "HHI": 3211.29
+    }
+  },
+  "contestability": {
+    "paytm_window_before": "Oct\u2013Dec 2023",
+    "paytm_window_after": "Oct\u2013Dec 2024",
+    "paytm_before_pct": 13.13,
+    "paytm_after_pct": 7.04,
+    "paytm_points_lost": 6.09,
+    "gains_points": {
+      "PhonePe": 1.95,
+      "Google Pay": 1.54,
+      "Navi": 1.06,
+      "super.money": 0.48,
+      "All other apps": 1.06
+    },
+    "leaders_gain_points": 3.49,
+    "leaders_share_of_paytm_loss_pct": 57,
+    "entrants": {
+      "Navi": {
+        "first_month": "Sep 2023",
+        "months_from_entry_to_1pct": 14,
+        "at_or_above_1pct_since": "Nov 2024",
+        "latest_share_pct": 4.76
+      },
+      "super.money": {
+        "first_month": "Jun 2024",
+        "months_from_entry_to_1pct": 11,
+        "at_or_above_1pct_since": "May 2025",
+        "latest_share_pct": 1.69
+      },
+      "BHIM": {
+        "first_month": "Jun 2020",
+        "months_from_entry_to_1pct": null,
+        "at_or_above_1pct_since": "Jul 2026",
+        "latest_share_pct": 1.06
+      },
+      "WhatsApp Pay": {
+        "first_month": "Jun 2020",
+        "months_from_entry_to_1pct": null,
+        "at_or_above_1pct_since": "not yet",
+        "latest_share_pct": 0.8
+      }
+    },
+    "mobility_by_year": {
+      "2021": 10.38,
+      "2022": 3.47,
+      "2023": 2.73,
+      "2024": 5.93,
+      "2025": 4.33,
+      "2026": 4.61
+    },
+    "cr2_peak_month": "May 2024",
+    "cr2_fall_since_peak_points": 9.0,
+    "navi_supermoney_gain_since_peak_points": 6.24,
+    "navi_supermoney_share_of_cr2_fall_pct": 69
+  },
+  "scenarios": {
+    "freeze_start": "Jan 2027",
+    "g_m_pct_per_month": 2.23,
+    "g_e_central_pct_per_month": 1.11,
+    "s0_rolling_share_pct": {
+      "PhonePe": 45.86,
+      "Google Pay": 32.39
+    },
+    "own_growth_pct_per_month": {
+      "PhonePe": 2.09,
+      "Google Pay": 1.06
+    },
+    "months_to_cap_central": {
+      "PhonePe": 38.7,
+      "Google Pay": 7.0
+    },
+    "month_at_cap_central": {
+      "PhonePe": "Mar 2030",
+      "Google Pay": "Jul 2027"
+    },
+    "months_to_cap_half_rate_first": {
+      "PhonePe": 42,
+      "Google Pay": 7
+    },
+    "month_at_cap_half_rate_first": {
+      "PhonePe": "Jun 2030",
+      "Google Pay": "Jul 2027"
+    },
+    "months_to_cap_own_growth_no_cap": {
+      "PhonePe": 312.5,
+      "Google Pay": 6.7
+    },
+    "grid_months_range": {
+      "PhonePe": [
+        14,
+        188
+      ],
+      "Google Pay": [
+        3,
+        34
+      ]
+    },
+    "grid_has_never": {
+      "PhonePe": true,
+      "Google Pay": true
+    },
+    "trend_slope_points_per_year": {
+      "PhonePe": -1.36,
+      "Google Pay": -3.0
+    },
+    "trend_month_at_cap": {
+      "PhonePe": "Apr 2038",
+      "Google Pay": "Jul 2027"
+    }
+  }
+}

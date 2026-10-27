@@ -1,0 +1,5 @@
+#,hypothesis,rule,evidence,verdict
+H1,Concentration has fallen since mid-2024 but the market is still highly concentrated,"HHI now below its peak and above 1,800","HHI 3,905 in May 2024, 3,211 in Sep 2026",Supported
+H2,"When Paytm lost share in 2024, most of it went to the two leaders, not to small apps",PhonePe and Google Pay gained more than half of Paytm's lost points,Paytm −6.1 points; leaders +3.5 (57%),Supported
+H3,"New entrants with an existing user base (Navi, super.money) did more to reduce concentration than the threat of the cap",Navi and super.money gained more than half of the points the top two lost since their peak,Top two −9.0 points since May 2024; Navi and super.money +6.2 (69%),Consistent (descriptive only: the threat of the cap cannot be measured in this data)
+H4,"An onboarding freeze would cut the leaders' growth slowly, because existing users are protected",Central scenario takes more than 12 months to reach 30%,PhonePe 39 months; Google Pay 7 months,"Partly: slow for PhonePe, fast for Google Pay"
