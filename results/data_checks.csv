@@ -1,0 +1,14 @@
+check,result,detail
+No month is missing,pass,"76 monthly files, Jun 2020 to Sep 2026"
+Listed apps are close to NPCI's national UPI total,pass,national total minus listed apps: -2.27% to +2.53% of the listed total
+Each file's title names the month in its file name,noted,"the Dec 2020 file is titled Dec 2024; the Jan 2021 file is titled Jan 2024; the Apr 2025 file is titled Dec 2024. Their totals sit in the normal gap to NPCI's national total for the file-name month, so only the titles are wrong"
+Every row is an app with a volume,fixed,1 non-app rows dropped: 'Application Name' (Apr 2022)
+Split columns add up to the total,noted,"146 rows in Jul 2025 and Aug 2025: the on-us columns repeat May 2025's totals and the total column leaves them out; on-us is zero in the months around, so the totals are kept"
+No copied rows,fixed,Others Aug 2025 repeated the previous month and was dropped
+One row per app per month,fixed,29 app-months had two rows (spelling variants or two products of one brand); added together
+Every value is present,noted,"2 values rebuilt from split columns (Google Pay Jan 2022, PhonePe Jan 2022); 4 still missing (Google Pay Feb 2022, PhonePe Feb 2022, Google Pay Mar 2022, PhonePe Mar 2022), so value shares skip those months"
+No negative numbers,pass,all volumes and values are zero or positive
+No unexplained jumps in volume,noted,Amazon Pay -43% in Oct 2020; Axis Bank -32% in Sep 2021; Navi +32% in Dec 2024
+Average payment size is stable,noted,Amazon Pay -54% in Aug 2020; Axis Bank +77% in Nov 2020; Yes Bank +88% in Jan 2021; Axis Bank +302% in Feb 2024; BHIM -51% in Feb 2024; Axis Bank +60% in Oct 2025
+Matches India Dispatch's independent table,pass,112 of 112 app volumes match to the published digit (Mar 2026 and Sep 2026)
+Matches figures printed in news reports,pass,"41 of 41 figures from 5 outlets match to the published digit (Aug 2024, Dec 2024, Apr 2025, May 2026, Aug 2026, Sep 2026)"
