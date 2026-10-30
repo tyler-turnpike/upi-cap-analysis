@@ -48,13 +48,10 @@
 
 ```mermaid
 flowchart LR
-    A[("NPCI monthly<br/>app-wise files")] --> B["01 · Cleaning<br/>names, fixes, data checks"]
-    B --> C[("Monthly panel<br/>data/processed")]
-    C --> D["02 · 03 · Metrics<br/>shares, HHI, CR2–CR4,<br/>cap bands, Paytm shock, entrants"]
-    D --> E["04 · Scenarios<br/>onboarding freeze,<br/>sensitivity grid, trend"]
-    D --> F[["figures/ · results/"]]
-    E --> F
-    F --> G["key_numbers.json<br/>→ this README"]
+    A[("Data<br/>NPCI files")] --> B["Cleaning<br/>notebook 01"]
+    B --> C["Metrics<br/>notebooks 02, 03"]
+    C --> D["Scenarios<br/>notebook 04"]
+    D --> E[["Figures and results<br/>→ README"]]
 ```
 
 ## 🧪 Methods
