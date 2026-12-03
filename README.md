@@ -37,40 +37,44 @@ The question is answered in four steps, each building on the one before:
 <!-- findings:start -->
 **SQ1 · Is there a duopoly problem?**
 
-- **Two apps carry 77.8% of UPI payments.** In Sep 2026 PhonePe handled 45.6% and Google Pay 32.2% of listed-app volume; on NPCI's 3-month measure both have been above 30% in all 74 months tracked.
-- **Concentration is easing, but less on value.** HHI is 3,211, down from 3,905 in May 2024 and far above the 1,800 'highly concentrated' line. Since then the top two lost 9.0 points of volume share but only 4.9 points of value share; they still hold 81.4% of value.
+- **Two apps carry 77.8% of UPI payments.** In Sep 2026 PhonePe handled 45.6% and Google Pay 32.2% of the volume of NPCI's listed apps; on NPCI's 3-month measure both have been above 30% in all 74 months tracked.
+- **Concentration is easing, but less on value.** HHI is 3,211, down from 3,905 in May 2024 and far above the 1,800 'highly concentrated' line. From their peaks, the top two lost 9.0 points of volume share but only 5.3 points of value share; they still hold 81.4% of value.
 
 **SQ2 · Can competition fix it without the cap?**
 
-- **The Paytm shock mostly fed the leaders.** Paytm's average share fell from 13.1% (Oct–Dec 2023) to 7.0% (Oct–Dec 2024); PhonePe and Google Pay took 3.5 of the 6.1 points (57%).
-- **Entrants are growing, in small payments.** Navi and super.money took 13.2% and 3.2% of the market's growth in the last 12 months and now hold 6.5% of volume, but only 2.5% of value: their average payment is ₹483 against ₹1,281 for the leaders.
+- **The leaders took Paytm's lost share at first; their net gain was gone by Jul–Sep 2025, as entrants grew.** Measured against Paytm's lost share after the RBI action, PhonePe and Google Pay had gained 88% by Apr–Jun 2024, 57% by Oct–Dec 2024 and -1% (nothing) by Jul–Sep 2025, always less than the 95% their size would predict. Smaller apps did better than their size.
+- **Entrants are growing, in small payments.** Navi and super.money went from 4.1% to 6.5% of volume in a year (super.money has dipped since its Jun 2026 peak), but hold only 2.5% of value: their average payment is ₹483 against ₹1,281 for the leaders.
 
 **SQ3 · Does the cap work?**
 
-- **The threat has not visibly changed anything.** Moving the deadline in Dec 2022 and Dec 2024 was followed by changes in the top-two trend of +0.09 and -0.30 points a month, no larger than in an ordinary month (placebo p = 0.52 and 0.16).
-- **Enforced, a freeze is slow for PhonePe and feeds Google Pay.** A freeze from Jan 2027 brings PhonePe to 30% in 39 months (Mar 2030); with the slower growth of the last 6 months, 72 months. Google Pay would receive 31% of the new business PhonePe gives up, delaying its own fall to 30% from 9 to 20 months.
+- **No clear evidence that the threat has worked, either way.** The top-two trend did not change unusually at either deferral: +0.15 and -0.19 points a month, matched or exceeded in 9 and 7 of 21 placebo months. Of the 6 deferral tests (top two and each leader), only one stands out, PhonePe gaining faster after Dec 2022, which is about what chance alone gives. Google Pay's share fell unusually fast after the Nov 2020 announcement, but the data start only six months before it. The test can only see changes above about 0.37 points a month, so this is inconclusive, not proof of no effect.
+- **Enforced, a freeze would be slow for PhonePe and would partly feed Google Pay.** Assuming existing users grow at half the market rate, a freeze from Jan 2027 brings PhonePe to 30% in about 47 months (Nov 2030); 54 months with the last 6 months' slower growth, and anywhere from 14 months to never across the sensitivity grid. If frozen-out demand splits like recent growth, Google Pay gets 31% of it (39–60% under other splits), which delays its own fall to 30% from Aug 2027 to Jun 2028.
 
 **SQ4 · Is the cap enough?**
 
-- **It binds on one firm.** With no cap at all, Google Pay reaches 30% in 7–10 months by three methods; PhonePe needs at least 139 months, or never.
-- **It targets outage risk only indirectly.** PhonePe carries about 15.2 million payments an hour on average; at 30% the largest app would carry 10.0 million, 34% fewer, while the two leaders together still carry 25.9 million. **Verdict:** on this evidence the cap alone is not enough; the gap table lists what it leaves out.
+- **In practice it binds on one firm.** On current trends, with no cap, Google Pay reaches 30% within 10–11 months of Sep 2026 by three methods (12 if growth is measured over the last 6 months); PhonePe needs at least 139 months, or never.
+- **It reaches outage risk only indirectly (an argument, not a measured effect).** PhonePe carries about 15.2 million payments an hour on average. At 30% the largest app would carry 10.0 million, 34% fewer, but two apps at 30% would still carry 19.9 million.
+
+**Verdict**
+
+- On this evidence the cap alone is **not enough**: it would bind on one firm, partly move business to the other (in the model), take years to work, and does not directly address value concentration, shallow entry or outage risk. The gap table (`results/gaps.csv`) lists what it leaves out.
 <!-- findings:end -->
 
 <sub>Every number above is written by `notebooks/06_gaps_and_verdict.ipynb` from [`results/key_numbers.json`](results/key_numbers.json), logged in [`results/claims.csv`](results/claims.csv) and recomputed independently by [`verify/independent_check.py`](verify/independent_check.py).</sub>
 
 ## ✅ Hypotheses
 
-Each hypothesis has a rule fixed before the numbers were applied. "Supported" means the rule is met in this data, not that a cause is proven.
+Each hypothesis has an explicit rule, so the verdict can be checked. "Supported" means the rule is met in this data, not that a cause is proven; the rules were written during the analysis, not pre-registered.
 
 <!-- hypotheses:start -->
 | # | SQ | Hypothesis | Rule | Evidence | Verdict |
 |---|---|---|---|---|---|
-| H1 | SQ1 | Concentration has fallen since its 2024 peak but is still high, and it has fallen less on value than on volume | HHI below its peak and above 1,800; top-two share fell fewer points on value than on volume since May 2024 | HHI 3,905 → 3,211; top-two share −9.0 points on volume, −4.9 on value | **Supported** |
-| H2 | SQ2 | When Paytm lost share in 2024, most of it went to the two leaders, not to small apps | PhonePe and Google Pay gained more than half of Paytm's lost points | Paytm −6.1 points; leaders +3.5 (57%) | **Supported** |
-| H3 | SQ2 | New entrants' gains are real but concentrated in small payments | Navi and super.money take a larger share of the market's growth than of the market, and their value share is less than half their volume share | 16.4% of the last 12 months' growth against 6.5% of volume; 2.5% of value; average payment ₹483 against ₹1,281 | **Supported** |
-| H4 | SQ3 | The threat of the cap did not restrain the leaders: moving the deadline left no visible change in their trend | At the central 9-month window, neither deferral's change in the top-two trend is larger than 90% of placebo months, and neither is followed by faster gains | Dec 2022: +0.09 points a month, placebo p = 0.52; Dec 2024: -0.30 points a month, placebo p = 0.16 | **Supported** |
-| H5 | SQ3 | A freeze on PhonePe alone would partly feed Google Pay | Google Pay is the largest single recipient of the new business PhonePe gives up | Google Pay 31%, then Navi 22%, Paytm 19%; Google Pay reaches 30% after 20 months instead of 9 | **Supported** |
-| H6 | SQ4 | In practice the cap binds on one firm | With no cap, one leader reaches 30% within 12 months by all three methods and the other needs more than 60 months (or never) by all three | Google Pay 7–10 months; PhonePe 139 months to never | **Supported** |
+| H1 | SQ1 | Concentration has fallen since its 2024 peak but is still high, and it has fallen less on value than on volume | HHI below its peak and above 1,800; the top-two share fell fewer points on value than on volume, each measured from its own peak | HHI 3,905 (May 2024) → 3,211; top-two share −9.0 points on volume (from May 2024), −5.3 on value (from Feb 2025) | **Supported** |
+| H2 | SQ2 | When Paytm lost share in 2024, most of it went to the two leaders, not to small apps | (a) the leaders gained more than half of Paytm's lost points (Oct–Dec 2024); (b) they gained at least their pre-shock share of the non-Paytm market, i.e. as much as their size predicts | (a) 57%; (b) size predicts 95%. Over time: Apr–Jun 2024 88%, Oct–Dec 2024 57%, Jul–Sep 2025 -1% | **Partly: most at first, but less than their size predicts, and none by Jul–Sep 2025** |
+| H3 | SQ2 | New entrants' gains are real but concentrated in small payments | Navi and super.money's combined volume share rose over the last 12 months, and their value share is less than half their volume share | 4.1% → 6.5% of volume; 2.5% of value; average payment ₹483 against ₹1,281 | **Supported** |
+| H4 | SQ3 | The threat of the cap did not restrain the leaders: moving the deadline left no visible change in their trend | A deferral counts as a change if its change in the top-two trend is larger than in 90% of placebo months (6-month window). No change at either deferral → no evidence of an effect; because the test can only see large changes, that verdict is Inconclusive. Results for each leader separately are reported alongside | Top two: Dec 2022 +0.15 points a month (9 of 21 placebo months as large); Dec 2024 -0.19 points a month (7 of 21 placebo months as large); smallest change that could stand out ≈ 0.37. Single leaders: PhonePe +0.35 after Dec 2022 (2 of 21); Google Pay -0.59 after the Nov 2020 announcement (0 of 21). Of 6 deferral tests (top two and each leader), 1 stands out, about what chance gives at the 10% level | **Inconclusive: no evidence of an effect, but the test can only detect large changes** |
+| H5 | SQ3 | A freeze on PhonePe alone would partly feed Google Pay | Google Pay is the largest single recipient of the new business PhonePe gives up, under all three ways of splitting it | Google Pay 31–60% depending on the split (central 31%); its fall to 30% moves from Aug 2027 to Jun 2028 | **Supported** |
+| H6 | SQ4 | In practice the cap binds on one firm | With no cap, one leader reaches 30% within 12 months of Sep 2026 by all three methods and the other needs more than 60 months (or never) by all three | Google Pay 10–11 months; PhonePe 139 months to never. With growth measured over 6 months, Google Pay's own-growth time is 12 months | **Supported** |
 <!-- hypotheses:end -->
 
 ## 🧭 Pipeline
@@ -92,9 +96,9 @@ flowchart LR
 |---|---|---|---|---|
 | – | Can the data be trusted? | Internal consistency checks; cross-checks against an independent compilation and news reports | [01](notebooks/01_data_cleaning.ipynb) | `data_checks.csv` |
 | SQ1 | How concentrated, and which way is it moving? | Volume and value shares; HHI, CR2–CR4, equivalent firms; robustness on value, third-party apps only and NPCI's national total; average payment size | [02](notebooks/02_concentration.ipynb) | fig01–03, fig08, `concentration_monthly.csv`, `ticket_sizes.csv` |
-| SQ2 | Can competition fix it? | Paytm shock (average shares Oct–Dec 2023 against Oct–Dec 2024); entrant paths; share of the last 12 months' volume growth; value against volume; 12-month mobility index | [03](notebooks/03_contestability.ipynb) | fig04–05, `paytm_shift.csv`, `entrants.csv`, `growth_share.csv`, `mobility_index.csv` |
-| SQ3 | What would enforcement do? | Onboarding-freeze share path (frozen growth capped at the app's own growth), half-rate variant, growth-window and sensitivity grid, no-cap trend | [04](notebooks/04_cap_scenarios.ipynb) | fig06–07, `scenario_*.csv`, `no_cap_trend.csv` |
-| SQ3 | Has the threat worked; where do frozen users go? | Segmented-trend tests at the Nov 2020 announcement and both deferrals, judged against placebo months; whole-market diversion model | [05](notebooks/05_cap_effect.ipynb) | fig09–10, `event_tests.csv`, `diversion_*.csv` |
+| SQ2 | Can competition fix it? | Paytm shock (average shares Oct–Dec 2023 against three later windows, with a size benchmark); entrant paths; share of the last 12 months' volume growth; value against volume; 12-month mobility index | [03](notebooks/03_contestability.ipynb) | fig04–05, `paytm_shift.csv`, `entrants.csv`, `growth_share.csv`, `mobility_index.csv` |
+| SQ3 | What would enforcement do? | Onboarding-freeze share path from Jan 2027 (shares carried forward from Sep 2026; per-day compound growth; frozen growth capped at the app's own growth), half-rate variant, 6/12/24-month growth windows, sensitivity grid, no-cap trend | [04](notebooks/04_cap_scenarios.ipynb) | fig06–07, `scenario_*.csv`, `no_cap_trend.csv` |
+| SQ3 | Has the threat worked; where do frozen users go? | Segmented-trend tests at the Nov 2020 announcement and both deferrals, judged against placebo months with no event in their window; whole-market diversion model under three ways of splitting frozen-out demand | [05](notebooks/05_cap_effect.ipynb) | fig09–10, `event_tests.csv`, `diversion_*.csv` |
 | SQ4 | Is it enough? | No-cap timing by three methods; payments per hour on the largest app; gap table; hypothesis verdicts | [06](notebooks/06_gaps_and_verdict.ipynb) | `no_cap_methods.csv`, `outage_exposure.csv`, `gaps.csv`, `hypotheses.csv`, `claims.csv` |
 
 ## 🖼️ Results
@@ -173,12 +177,12 @@ NPCI's website blocks automated downloads, so the raw files come from public mir
 
 ## ⚠️ Limitations
 
-- **Shares as reported.** Shares divide by the total of NPCI's listed apps, the base NPCI uses for app shares. The cap refers to total UPI volume, which differs slightly; the robustness check with NPCI's national total gives a slightly lower HHI.
+- **Shares as reported.** Shares divide by the total of NPCI's listed apps, the base NPCI uses for app shares. The cap refers to total UPI volume, which differs slightly; with NPCI's national total as the base, HHI differs by at most about 170 points either way (higher in 45 of 76 months).
 - **Payer-side volume.** NPCI counts a payment for the app that starts it, so apps strong on the receiving or merchant side look smaller than they are.
 - **No user counts.** NPCI publishes transactions, not users, so "new users" in the scenarios are inferred from volume growth.
 - **Names and types.** App names are merged by rule, and an app counts as a bank app if its name says so; the full mapping is in `data/processed/app_names.csv`.
-- **The scenarios are illustrative.** Existing-user growth is assumed, not observed; growth rates are held constant; users do not react; and the formula uses a monthly share while NPCI judges a 3-month average. Results are shown for 6-, 12- and 24-month growth estimates because they differ.
-- **The event tests are weak by design.** A deferral is a non-event for users, there are only 76 months, and in Dec 2024 the deferral and the lifting of WhatsApp Pay's onboarding limit fell on the same day. A test that finds no change is "no evidence of an effect", not proof of none.
+- **The scenarios are illustrative.** Existing-user growth is assumed (half the market rate), not observed, and drives the result: the sensitivity grid runs from 14 months to never. Growth rates are held constant, users do not react, and how frozen-out demand is shared is an assumption (three splits are shown).
+- **The event tests are weak.** There are only 76 months, so after excluding every event only 21 placebo months remain, all from Jul 2021–Jun 2022 and Aug 2025–Apr 2026, and only changes above roughly 0.4 points a month could stand out. In Dec 2024 the deferral and the lifting of WhatsApp Pay's onboarding limit fell on the same day. "No evidence of an effect" is not proof of none.
 - **Descriptive, not causal.** The Paytm comparison and the share-of-growth figures show net changes, not where individual users went.
 - **No price data.** UPI carries no merchant discount rate for almost all payments, so market power cannot be measured through prices, and apps' payment revenue is outside this data.
 

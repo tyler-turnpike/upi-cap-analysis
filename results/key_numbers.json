@@ -71,6 +71,12 @@
       "volume": 693,
       "value": 419
     },
+    "cr2_value_peak": 86.71,
+    "cr2_value_peak_month": "Feb 2025",
+    "cr2_fall_from_own_peak_points": {
+      "volume": 9.0,
+      "value": 5.33
+    },
     "ticket_size_rs": {
       "PhonePe": 1281,
       "Google Pay": 1281,
@@ -113,6 +119,12 @@
     },
     "leaders_gain_points": 3.49,
     "leaders_share_of_paytm_loss_pct": 57,
+    "leaders_size_benchmark_pct": 95,
+    "paytm_timing_leaders_pct": {
+      "Apr\u2013Jun 2024": 88,
+      "Oct\u2013Dec 2024": 57,
+      "Jul\u2013Sep 2025": -1
+    },
     "entrants": {
       "Navi": {
         "first_month": "Sep 2023",
@@ -159,6 +171,9 @@
       "Navi": 13.19,
       "super.money": 3.2
     },
+    "new_entrants_share_year_ago_pct": 4.06,
+    "supermoney_peak_pct": 1.91,
+    "supermoney_peak_month": "Jun 2026",
     "cr2_peak_month": "May 2024",
     "cr2_fall_since_peak_points": 9.0,
     "navi_supermoney_gain_since_peak_points": 6.24,
@@ -166,81 +181,94 @@
   },
   "scenarios": {
     "freeze_start": "Jan 2027",
-    "g_m_pct_per_month": 2.23,
-    "g_e_central_pct_per_month": 1.11,
+    "g_m_pct_per_month": 1.81,
+    "g_e_central_pct_per_month": 0.91,
     "g_m_by_window_pct": {
-      "6": 1.18,
-      "12": 2.23,
-      "24": 2.15
+      "6": 1.6,
+      "12": 1.81,
+      "24": 2.01
     },
     "freeze_growth_pct_per_month": {
-      "PhonePe": 1.115,
-      "Google Pay": 1.059
+      "PhonePe": 0.907,
+      "Google Pay": 0.907
     },
     "months_to_cap_by_window": {
       "6": {
-        "PhonePe": 72.4,
-        "Google Pay": 13.1
+        "PhonePe": 54.0,
+        "Google Pay": 7.5
       },
       "12": {
-        "PhonePe": 38.7,
-        "Google Pay": 6.7
+        "PhonePe": 46.9,
+        "Google Pay": 5.9
       },
       "24": {
-        "PhonePe": 40.2,
-        "Google Pay": 7.2
+        "PhonePe": 41.8,
+        "Google Pay": 4.8
       }
     },
     "month_at_cap_by_window": {
       "6": {
-        "PhonePe": "Jan 2033",
-        "Google Pay": "Feb 2028"
+        "PhonePe": "Jul 2031",
+        "Google Pay": "Aug 2027"
       },
       "12": {
-        "PhonePe": "Mar 2030",
-        "Google Pay": "Jul 2027"
+        "PhonePe": "Nov 2030",
+        "Google Pay": "Jun 2027"
       },
       "24": {
-        "PhonePe": "May 2030",
-        "Google Pay": "Aug 2027"
+        "PhonePe": "Jun 2030",
+        "Google Pay": "May 2027"
       }
     },
     "s0_rolling_share_pct": {
-      "PhonePe": 45.86,
-      "Google Pay": 32.39
+      "PhonePe": 45.64,
+      "Google Pay": 31.63
     },
     "own_growth_pct_per_month": {
-      "PhonePe": 2.09,
-      "Google Pay": 1.06
+      "PhonePe": 1.65,
+      "Google Pay": 1.02
     },
     "months_to_cap_central": {
-      "PhonePe": 38.7,
-      "Google Pay": 6.7
+      "PhonePe": 46.9,
+      "Google Pay": 5.9
     },
     "month_at_cap_central": {
-      "PhonePe": "Mar 2030",
-      "Google Pay": "Jul 2027"
+      "PhonePe": "Nov 2030",
+      "Google Pay": "Jun 2027"
     },
     "months_to_cap_half_rate_first": {
-      "PhonePe": 42,
+      "PhonePe": 50,
       "Google Pay": 7
     },
     "month_at_cap_half_rate_first": {
-      "PhonePe": "Jun 2030",
+      "PhonePe": "Feb 2031",
       "Google Pay": "Jul 2027"
     },
-    "months_to_cap_own_growth_no_cap": {
-      "PhonePe": 312.5,
-      "Google Pay": 6.7
+    "months_from_latest_own_growth_no_cap": {
+      "PhonePe": 263.5,
+      "Google Pay": 9.7
     },
+    "months_from_latest_own_growth_no_cap_6m": {
+      "PhonePe": 103.9,
+      "Google Pay": 11.9
+    },
+    "share_latest_pct": {
+      "PhonePe": 45.86,
+      "Google Pay": 32.39
+    },
+    "share_at_freeze_start_pct": {
+      "PhonePe": 45.64,
+      "Google Pay": 31.63
+    },
+    "g_m_old_median_pct": 2.23,
     "grid_months_range": {
       "PhonePe": [
         14,
-        289
+        4280
       ],
       "Google Pay": [
-        3,
-        52
+        2,
+        541
       ]
     },
     "grid_has_never": {
@@ -257,115 +285,248 @@
     }
   },
   "cap_effect": {
-    "window_months": 9,
+    "central_window_months": 6,
     "placebo_level": 0.1,
+    "min_placebo_months": 20,
     "events": {
       "Cap announced (Nov 2020)": {
-        "first_month_after": "2020-12",
-        "tested_with_central_window": false,
         "Top two (CR2)": {
-          "p_placebo_6m": 0.08,
-          "slope_change_6m": -0.389
+          "6": {
+            "slope_change": -0.389,
+            "placebo_months": 21,
+            "p_placebo": 0.095,
+            "placebo_as_large": 2,
+            "stands_out": true,
+            "smallest_detectable": 0.374
+          },
+          "9": null,
+          "12": null
         },
         "PhonePe": {
-          "p_placebo_6m": 0.48,
-          "slope_change_6m": 0.205
+          "6": {
+            "slope_change": 0.205,
+            "placebo_months": 21,
+            "p_placebo": 0.429,
+            "placebo_as_large": 9,
+            "stands_out": false,
+            "smallest_detectable": 0.314
+          },
+          "9": null,
+          "12": null
         },
         "Google Pay": {
-          "p_placebo_6m": 0.02,
-          "slope_change_6m": -0.594
+          "6": {
+            "slope_change": -0.594,
+            "placebo_months": 21,
+            "p_placebo": 0.0,
+            "placebo_as_large": 0,
+            "stands_out": true,
+            "smallest_detectable": 0.251
+          },
+          "9": null,
+          "12": null
         }
       },
       "Deadline moved to Dec 2024 (Dec 2022)": {
-        "first_month_after": "2023-01",
-        "tested_with_central_window": true,
         "Top two (CR2)": {
-          "slope_before": 0.069,
-          "slope_after": 0.162,
-          "slope_change": 0.093,
-          "p_placebo": 0.52,
-          "placebo_months": 29
+          "6": {
+            "slope_change": 0.155,
+            "placebo_months": 21,
+            "p_placebo": 0.429,
+            "placebo_as_large": 9,
+            "stands_out": false,
+            "smallest_detectable": 0.374
+          },
+          "9": {
+            "slope_change": 0.093,
+            "placebo_months": 9,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          },
+          "12": {
+            "slope_change": 0.038,
+            "placebo_months": 0,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          }
         },
         "PhonePe": {
-          "slope_before": 0.051,
-          "slope_after": 0.048,
-          "slope_change": -0.002,
-          "p_placebo": 1.0,
-          "placebo_months": 29
+          "6": {
+            "slope_change": 0.35,
+            "placebo_months": 21,
+            "p_placebo": 0.095,
+            "placebo_as_large": 2,
+            "stands_out": true,
+            "smallest_detectable": 0.314
+          },
+          "9": {
+            "slope_change": -0.002,
+            "placebo_months": 9,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          },
+          "12": {
+            "slope_change": -0.09,
+            "placebo_months": 0,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          }
         },
         "Google Pay": {
-          "slope_before": 0.018,
-          "slope_after": 0.114,
-          "slope_change": 0.096,
-          "p_placebo": 0.79,
-          "placebo_months": 29
+          "6": {
+            "slope_change": -0.194,
+            "placebo_months": 21,
+            "p_placebo": 0.286,
+            "placebo_as_large": 6,
+            "stands_out": false,
+            "smallest_detectable": 0.251
+          },
+          "9": {
+            "slope_change": 0.096,
+            "placebo_months": 9,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          },
+          "12": {
+            "slope_change": 0.128,
+            "placebo_months": 0,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          }
         }
       },
       "Deadline moved to Dec 2026 (Dec 2024)": {
-        "first_month_after": "2025-01",
-        "tested_with_central_window": true,
         "Top two (CR2)": {
-          "slope_before": -0.125,
-          "slope_after": -0.429,
-          "slope_change": -0.304,
-          "p_placebo": 0.16,
-          "placebo_months": 31
+          "6": {
+            "slope_change": -0.188,
+            "placebo_months": 21,
+            "p_placebo": 0.333,
+            "placebo_as_large": 7,
+            "stands_out": false,
+            "smallest_detectable": 0.374
+          },
+          "9": {
+            "slope_change": -0.304,
+            "placebo_months": 9,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          },
+          "12": {
+            "slope_change": -0.568,
+            "placebo_months": 0,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          }
         },
         "PhonePe": {
-          "slope_before": -0.108,
-          "slope_after": -0.261,
-          "slope_change": -0.153,
-          "p_placebo": 0.48,
-          "placebo_months": 31
+          "6": {
+            "slope_change": -0.13,
+            "placebo_months": 21,
+            "p_placebo": 0.667,
+            "placebo_as_large": 14,
+            "stands_out": false,
+            "smallest_detectable": 0.314
+          },
+          "9": {
+            "slope_change": -0.153,
+            "placebo_months": 9,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          },
+          "12": {
+            "slope_change": -0.291,
+            "placebo_months": 0,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          }
         },
         "Google Pay": {
-          "slope_before": -0.018,
-          "slope_after": -0.169,
-          "slope_change": -0.151,
-          "p_placebo": 0.45,
-          "placebo_months": 31
+          "6": {
+            "slope_change": -0.058,
+            "placebo_months": 21,
+            "p_placebo": 0.81,
+            "placebo_as_large": 17,
+            "stands_out": false,
+            "smallest_detectable": 0.251
+          },
+          "9": {
+            "slope_change": -0.151,
+            "placebo_months": 9,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          },
+          "12": {
+            "slope_change": -0.277,
+            "placebo_months": 0,
+            "p_placebo": null,
+            "placebo_as_large": null,
+            "stands_out": false,
+            "smallest_detectable": null
+          }
         }
       }
+    },
+    "deferral_cr2_central": {
+      "Deadline moved to Dec 2024 (Dec 2022)": {
+        "slope_change": 0.155,
+        "placebo_months": 21,
+        "p_placebo": 0.429,
+        "placebo_as_large": 9,
+        "stands_out": false,
+        "smallest_detectable": 0.374
+      },
+      "Deadline moved to Dec 2026 (Dec 2024)": {
+        "slope_change": -0.188,
+        "placebo_months": 21,
+        "p_placebo": 0.333,
+        "placebo_as_large": 7,
+        "stands_out": false,
+        "smallest_detectable": 0.374
+      }
+    },
+    "tests_at_central_window": 9,
+    "tests_standing_out_at_central_window": 3,
+    "placebo_month_ranges": [
+      "Jul 2021\u2013Jun 2022",
+      "Aug 2025\u2013Apr 2026"
+    ],
+    "deferral_tests_central": 6,
+    "deferral_tests_standing_out": [
+      "PhonePe, Dec 2022"
+    ],
+    "announcement_tests_standing_out": [
+      "Top two (CR2)",
+      "Google Pay"
+    ],
+    "deferral_any_stands_out": {
+      "Deadline moved to Dec 2024 (Dec 2022)": false,
+      "Deadline moved to Dec 2026 (Dec 2024)": false
     },
     "deferral_leaders_gained_faster": {
       "Deadline moved to Dec 2024 (Dec 2022)": false,
       "Deadline moved to Dec 2026 (Dec 2024)": false
-    },
-    "deferral_cr2_by_window": {
-      "Deadline moved to Dec 2024 (Dec 2022)": {
-        "6": {
-          "slope_change": 0.155,
-          "placebo_months": 43,
-          "p_placebo": 0.51
-        },
-        "9": {
-          "slope_change": 0.093,
-          "placebo_months": 29,
-          "p_placebo": 0.52
-        },
-        "12": {
-          "slope_change": 0.038,
-          "placebo_months": 17,
-          "p_placebo": null
-        }
-      },
-      "Deadline moved to Dec 2026 (Dec 2024)": {
-        "6": {
-          "slope_change": -0.188,
-          "placebo_months": 43,
-          "p_placebo": 0.3
-        },
-        "9": {
-          "slope_change": -0.304,
-          "placebo_months": 31,
-          "p_placebo": 0.16
-        },
-        "12": {
-          "slope_change": -0.568,
-          "placebo_months": 21,
-          "p_placebo": 0.0
-        }
-      }
     },
     "diversion_recipients_pct": {
       "Google Pay": 31.16,
@@ -374,31 +535,40 @@
       "super.money": 5.26,
       "BHIM": 5.06
     },
-    "diversion_gp_extra_month12_mn": 460,
-    "diversion_pp_forgone_month12_mn": 1475,
-    "diversion_months_to_cap": {
+    "diversion_gp_pct_by_split": {
+      "last 12 months' growth (central)": 31.16,
+      "last 24 months' growth": 38.52,
+      "current market share": 59.83
+    },
+    "diversion_gp_extra_dec2027_mn": 383,
+    "diversion_pp_forgone_dec2027_mn": 1228,
+    "diversion_month_at_cap": {
       "no freeze": {
         "PhonePe": null,
-        "Google Pay": 9
+        "Google Pay": "Aug 2027"
       },
       "A: PhonePe frozen": {
-        "PhonePe": 39,
-        "Google Pay": 20
+        "PhonePe": "Nov 2030",
+        "Google Pay": "Jun 2028"
       },
       "B: both frozen": {
-        "PhonePe": 39,
-        "Google Pay": 7
+        "PhonePe": "Nov 2030",
+        "Google Pay": "Jul 2027"
       }
     },
-    "diversion_gp_share_month12_pct": {
-      "no freeze": 29.27,
-      "A: PhonePe frozen": 30.75,
-      "B: both frozen": 28.4
-    },
-    "diversion_others_share_month12_pct": {
-      "no freeze": 25.79,
-      "A: PhonePe frozen": 29.05,
-      "B: both frozen": 31.4
+    "diversion_months_from_latest": {
+      "no freeze": {
+        "PhonePe": null,
+        "Google Pay": 11
+      },
+      "A: PhonePe frozen": {
+        "PhonePe": 50,
+        "Google Pay": 21
+      },
+      "B: both frozen": {
+        "PhonePe": 50,
+        "Google Pay": 10
+      }
     }
   },
   "gaps": {
@@ -411,18 +581,18 @@
     ],
     "no_cap_months": {
       "PhonePe": {
-        "own growth (notebook 04)": 312.5,
+        "own growth (notebook 04)": 263.4,
         "straight-line trend (notebook 04)": 138.9,
         "share-of-growth model (notebook 05)": null,
         "fastest, months": 138.9,
         "slowest, months": null
       },
       "Google Pay": {
-        "own growth (notebook 04)": 6.7,
+        "own growth (notebook 04)": 9.7,
         "straight-line trend (notebook 04)": 9.8,
-        "share-of-growth model (notebook 05)": 9.0,
-        "fastest, months": 6.7,
-        "slowest, months": 9.8
+        "share-of-growth model (notebook 05)": 11.0,
+        "fastest, months": 9.7,
+        "slowest, months": 11.0
       }
     },
     "largest_app": "PhonePe",
@@ -431,11 +601,12 @@
     "leaders_per_hour_mn": 25.86,
     "at_cap_per_hour_mn": 9.97,
     "at_cap_cut_pct": 34.0,
+    "two_at_cap_per_hour_mn": 19.95,
     "verdicts": {
       "H1": "Supported",
-      "H2": "Supported",
+      "H2": "Partly: most at first, but less than their size predicts, and none by Jul\u2013Sep 2025",
       "H3": "Supported",
-      "H4": "Supported",
+      "H4": "Inconclusive: no evidence of an effect, but the test can only detect large changes",
       "H5": "Supported",
       "H6": "Supported"
     }

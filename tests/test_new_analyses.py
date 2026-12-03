@@ -151,3 +151,41 @@ def test_event_test_refuses_breaks_too_close_to_the_edge():
 def test_placebo_reports_nan_when_too_few_placebo_months():
     s = _series(n=40)
     assert math.isnan(es.placebo_test(s, s.index[20], window=12)["p_placebo"])
+
+
+# ---------------------------------------------------------------- per-day growth and freeze timing (v2 review fixes)
+def test_daily_growth_ignores_month_length():
+    idx = pd.date_range("2025-01", periods=13, freq="MS")
+    flat_per_day = pd.Series(10.0 * idx.days_in_month, index=idx)  # same volume every day
+    assert sc.daily_growth(flat_per_day, 12) == pytest.approx(0.0)
+    assert sc.daily_growth(flat_per_day, 1) == pytest.approx(0.0)  # Dec -> Jan: 31 days both
+    growing = flat_per_day * 1.02 ** np.arange(13)
+    assert sc.daily_growth(growing, 12) == pytest.approx(0.02)
+
+
+def test_share_at_freeze_carries_share_forward_three_months():
+    assert sc.share_at_freeze(0.40, 0.01, 0.02) == pytest.approx(0.40 * (1.01 / 1.02) ** 3)
+
+
+def test_diversion_freeze_starts_at_freeze_from():
+    v0, theta = _setup()
+    base = sc.diversion_paths(v0, theta, 0.02, 0.01, [], 6)
+    late = sc.diversion_paths(v0, theta, 0.02, 0.01, ["P"], 6, freeze_from=4)
+    assert np.allclose(late.iloc[:4], base.iloc[:4])
+    assert not np.allclose(late.iloc[4], base.iloc[4])
+
+
+def test_diversion_custom_split_weights():
+    v0, theta = _setup()
+    w = pd.Series({"P": 0.0, "G": 1.0, "N": 1.0, "R": 2.0})
+    base = sc.diversion_paths(v0, theta, 0.02, 0.01, [], 1)
+    frz = sc.diversion_paths(v0, theta, 0.02, 0.01, ["P"], 1, weights=w)
+    extra = frz.iloc[1] - base.iloc[1]
+    assert extra["G"] / extra[["G", "N", "R"]].sum() == pytest.approx(0.25)
+
+
+def test_placebo_excludes_windows_touching_an_event_at_the_edge():
+    s = _series(n=60)
+    r_far = es.placebo_test(s, s.index[30], window=6, exclude=[])
+    r_edge = es.placebo_test(s, s.index[30], window=6, exclude=[s.index[12]])
+    assert r_edge["placebo_months"] < r_far["placebo_months"]

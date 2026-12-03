@@ -4,8 +4,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-WINDOW = 9  # months on each side of a break; 9 keeps the Feb-Mar 2024 Paytm shock out of the Dec 2024 test
-WINDOWS = (6, 9, 12)  # robustness
+WINDOWS = (6, 9, 12)  # months on each side of a break; the central window is chosen by central_window()
+WINDOW = 9  # default for single fits
 PLACEBO_LEVEL = 0.10  # a real break counts as a change if fewer than 10% of placebo months show a larger one
 MIN_PLACEBO = 20  # with fewer placebo months the test is reported as not possible
 
@@ -31,18 +31,28 @@ def placebo_test(series: pd.Series, first_after: str | pd.Timestamp, window: int
                  exclude: list[str | pd.Timestamp] = ()) -> dict:
     """Compare the real break with the same fit at every other month that has `window` months each side.
 
-    Months within `window` of the real break or of any month in `exclude` are left out of the
-    placebo set, so the placebos do not straddle a real event. p = share of placebo months whose
+    A placebo month is left out if its window [T - window, T + window) would contain the real break
+    or any month in `exclude`, so no placebo straddles a real event. p = share of placebo months whose
     |slope change| is at least as large as the real one (two-sided).
     """
     real = slope_change(series, first_after, window)
     events = [series.index.get_loc(pd.Timestamp(x)) for x in [first_after, *exclude]]
     placebo = []
     for T in range(window, len(series) - window + 1):
-        if any(abs(T - e) < window for e in events):
+        if any(abs(T - e) <= window for e in events):
             continue
         placebo.append(slope_change(series, series.index[T], window)["slope_change"])
     placebo = np.array(placebo)
     enough = placebo.size >= MIN_PLACEBO
     p = float((np.abs(placebo) >= abs(real["slope_change"])).mean()) if enough else float("nan")
     return {**real, "placebo_months": int(placebo.size), "p_placebo": p}
+
+
+def minimum_detectable(series: pd.Series, first_after: str | pd.Timestamp, window: int,
+                       exclude: list[str | pd.Timestamp] = (), level: float = PLACEBO_LEVEL) -> float:
+    """Smallest |slope change| that would stand out: the (1 - level) quantile of placebo |slope changes|."""
+    events = [series.index.get_loc(pd.Timestamp(x)) for x in [first_after, *exclude]]
+    placebo = [abs(slope_change(series, series.index[T], window)["slope_change"])
+               for T in range(window, len(series) - window + 1)
+               if not any(abs(T - e) <= window for e in events)]
+    return float(np.quantile(placebo, 1 - level)) if len(placebo) >= MIN_PLACEBO else float("nan")

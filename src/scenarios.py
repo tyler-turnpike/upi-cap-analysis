@@ -21,8 +21,27 @@ MAX_MONTHS = 600
 
 
 def median_growth(total: pd.Series, months: int = GROWTH_WINDOW) -> float:
-    """Median month-on-month growth rate over the last `months` months."""
+    """Median month-on-month growth rate over the last `months` months (kept for comparison only:
+    it is distorted by months having 28 to 31 days)."""
     return float(total.pct_change().iloc[-months:].median())
+
+
+def daily_growth(volume: pd.Series, months: int = GROWTH_WINDOW) -> float:
+    """Compound monthly growth of volume per day over the last `months` months.
+
+    Volume is divided by the number of days in each month first, so a 31-day month does not look
+    like growth after a 30-day one: ((V_t / d_t) / (V_t-n / d_t-n)) ** (1 / n) - 1.
+    """
+    per_day = volume / volume.index.days_in_month
+    return float((per_day.iloc[-1] / per_day.iloc[-1 - months]) ** (1 / months) - 1)
+
+
+PRE_FREEZE_MONTHS = 3  # Oct-Dec 2026: months between the latest data (Sep 2026) and the freeze (Jan 2027)
+
+
+def share_at_freeze(s_latest: float, own_growth: float, g_m: float, months: int = PRE_FREEZE_MONTHS) -> float:
+    """Share when the freeze starts: the latest share carried forward on the app's own (no-cap) growth."""
+    return s_latest * ((1 + own_growth) / (1 + g_m)) ** months
 
 
 def share_path(s0: float, g_e: float, g_m: float, months: int) -> np.ndarray:
@@ -121,6 +140,8 @@ def diversion_paths(
     g_e: float,
     frozen: list[str],
     months: int,
+    freeze_from: int = 1,
+    weights: pd.Series | None = None,
 ) -> pd.DataFrame:
     """Monthly volumes of every app when the apps in `frozen` stop onboarding new users.
 
@@ -128,24 +149,26 @@ def diversion_paths(
     (fractions that add up to 1) of each month's new volume. A frozen app instead grows only at
     freeze_growth(g_e, its baseline growth that month). The new volume it would have taken
     and no longer can is shared among the apps that are not frozen, in proportion to their
-    positive growth shares. Returns volumes for t = 0..months (rows) by app (columns).
+    positive growth shares (or in proportion to `weights`, if given). The freeze applies from
+    step `freeze_from` onwards (step 1 is the first month after the start). Returns volumes for
+    t = 0..months (rows) by app (columns).
     """
     apps = list(volume0.index)
     v = volume0.astype(float).to_numpy().copy()
     theta = growth_share.reindex(apps).fillna(0.0).to_numpy()
     is_frozen = np.isin(apps, frozen)
-    weights = np.where(~is_frozen, np.clip(theta, 0, None), 0.0)
+    split = theta if weights is None else weights.reindex(apps).fillna(0.0).to_numpy()
+    weights = np.where(~is_frozen, np.clip(split, 0, None), 0.0)
     weights = weights / weights.sum()
     out = [v.copy()]
-    for _ in range(months):
+    for step in range(1, months + 1):
         new = g_m * v.sum()
         baseline = theta * new
-        step = baseline.copy()
-        for i in np.flatnonzero(is_frozen):
-            own = baseline[i] / v[i]
-            step[i] = freeze_growth(g_e, own) * v[i]
-        freed = (baseline - step)[is_frozen].sum()
-        step = step + freed * weights
-        v = v + step
+        add = baseline.copy()
+        if step >= freeze_from:
+            for i in np.flatnonzero(is_frozen):
+                add[i] = freeze_growth(g_e, baseline[i] / v[i]) * v[i]
+        freed = (baseline - add)[is_frozen].sum()
+        v = v + add + freed * weights
         out.append(v.copy())
     return pd.DataFrame(out, columns=apps)
