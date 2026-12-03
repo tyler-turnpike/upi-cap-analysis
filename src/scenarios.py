@@ -15,7 +15,8 @@ MODERATED_RATE = 0.5  # ... at up to 50% of the normal rate
 TREND_MONTHS = 24  # window for the no-cap linear trend
 SLOW_MONTHS = 12  # H4: a fall to the cap that takes longer than this counts as slow
 G_E_GRID = (0.0, 0.005, 0.010, 0.015, 0.020)  # existing-user growth per month
-G_M_GRID = (0.015, 0.020, 0.025, 0.030)  # market growth per month (the estimate is added)
+G_M_GRID = (0.010, 0.015, 0.020, 0.025, 0.030)  # market growth per month (the estimates are added)
+GROWTH_WINDOWS = (6, 12, 24)  # windows for the market-growth estimate; 12 is the central case
 MAX_MONTHS = 600
 
 
@@ -38,6 +39,14 @@ def months_to_cap(s0: float, g_e: float, g_m: float, cap: float = CAP_SHARE) -> 
     if ratio >= 1:
         return math.inf
     return math.log(cap / s0) / math.log(ratio)
+
+
+def freeze_growth(g_e: float, own_growth: float) -> float:
+    """Growth of a frozen app: its existing users' growth, but never faster than the app grows now.
+
+    A freeze stops new users; it cannot make an app grow faster than it already does.
+    """
+    return min(g_e, own_growth)
 
 
 def moderated_growth(g_e: float, g_normal: float, rate: float = MODERATED_RATE) -> float:
@@ -103,3 +112,40 @@ def trend_months_to_level(series: pd.Series, level: float, months: int = TREND_M
 def add_months(month: str | pd.Timestamp, n: float) -> pd.Timestamp:
     """The month that lies `n` whole months (rounded up) after `month`."""
     return pd.Timestamp(month) + pd.DateOffset(months=math.ceil(n))
+
+
+def diversion_paths(
+    volume0: pd.Series,
+    growth_share: pd.Series,
+    g_m: float,
+    g_e: float,
+    frozen: list[str],
+    months: int,
+) -> pd.DataFrame:
+    """Monthly volumes of every app when the apps in `frozen` stop onboarding new users.
+
+    The market grows by g_m a month. Without a freeze, each app takes its `growth_share`
+    (fractions that add up to 1) of each month's new volume. A frozen app instead grows only at
+    freeze_growth(g_e, its baseline growth that month). The new volume it would have taken
+    and no longer can is shared among the apps that are not frozen, in proportion to their
+    positive growth shares. Returns volumes for t = 0..months (rows) by app (columns).
+    """
+    apps = list(volume0.index)
+    v = volume0.astype(float).to_numpy().copy()
+    theta = growth_share.reindex(apps).fillna(0.0).to_numpy()
+    is_frozen = np.isin(apps, frozen)
+    weights = np.where(~is_frozen, np.clip(theta, 0, None), 0.0)
+    weights = weights / weights.sum()
+    out = [v.copy()]
+    for _ in range(months):
+        new = g_m * v.sum()
+        baseline = theta * new
+        step = baseline.copy()
+        for i in np.flatnonzero(is_frozen):
+            own = baseline[i] / v[i]
+            step[i] = freeze_growth(g_e, own) * v[i]
+        freed = (baseline - step)[is_frozen].sum()
+        step = step + freed * weights
+        v = v + step
+        out.append(v.copy())
+    return pd.DataFrame(out, columns=apps)

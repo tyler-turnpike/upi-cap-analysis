@@ -1,0 +1,4 @@
+scenario,"PhonePe at 30% after, months","Google Pay at 30% after, months","Google Pay share at month 12, %","PhonePe share at month 12, %","all other apps at month 12, %"
+no freeze,,9,29.272,44.935,25.793
+A: PhonePe frozen,39.000,20,30.745,40.207,29.047
+B: both frozen,39.000,7,28.397,40.207,31.396

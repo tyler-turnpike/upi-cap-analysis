@@ -1,80 +1,121 @@
 <div align="center">
 
-# Preventing monopoly in India's UPI app layer
+# Is a 30% Cap Enough to Break UPI's Duopoly?
 
-**Evaluating NPCI's 30% market-share cap with NPCI's own monthly app-wise data**
+**Evidence from NPCI's monthly app-wise data, June 2020 to September 2026**
 
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/jupyter-notebooks-F37626?logo=jupyter&logoColor=white)](notebooks/)
+[![Verify](https://github.com/tyler-turnpike/upi-cap-analysis/actions/workflows/verify.yml/badge.svg)](.github/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
-[![Status: research](https://img.shields.io/badge/status-research-7957d5)](#-limitations)
 
 </div>
 
 ![Monthly share of UPI transaction volume for PhonePe, Google Pay, Paytm and all other apps](figures/fig01_shares.png)
 
+## ❓ Research question
+
+> **Can NPCI's 30% market-share cap break the PhonePe–Google Pay duopoly in UPI, and what else would be needed if it cannot?**
+
+PhonePe and Google Pay process close to four in five UPI payments. In **November 2020** NPCI's circular OC-97 capped
+every third-party UPI app at 30% of UPI transaction volume (3-month rolling basis); a procedure of **25 March 2021**
+added alert bands and an onboarding freeze for apps above the cap. Bank apps are exempt. The compliance deadline was
+moved from December 2022 to December 2024 and then to **31 December 2026**, and a third deferral is reported to be
+under consideration.
+
+The question is answered in four steps, each building on the one before:
+
+| | Sub-question | What it establishes |
+|---|---|---|
+| **SQ1** | How concentrated is UPI's app layer, and is concentration really falling, on value as well as volume? | Whether there is a problem worth fixing |
+| **SQ2** | Can competition reduce concentration without the cap? (Paytm shock, entrants, size of payments) | Whether the market can fix it alone |
+| **SQ3** | Has the cap changed the leaders' behaviour so far, and what would enforcing it do? (deferral event tests, freeze scenarios, where frozen users go) | Whether the cap is **effective** |
+| **SQ4** | Where does the cap fall short, and what should complement it? (one-firm binding, operational risk, gap table) | Whether the cap is **enough** |
+
 ## 🔎 Key findings
 
 <!-- findings:start -->
-- **Two apps carry 77.8% of UPI payments.** In Sep 2026 PhonePe handled 45.6% and Google Pay 32.2% of listed-app volume. On NPCI's 3-month rolling measure both are above the 30% cap (45.9% and 32.4%), as they have been in all 74 months tracked.
-- **Highly concentrated, though less than at the peak.** HHI is 3,211, the same as 3.1 equal-sized apps, down from 3,905 in May 2024 and far above the 1,800 'highly concentrated' line; it stays above that line on value (3,468), on third-party apps only (3,414) and with NPCI's national total as the base (3,176).
-- **The Paytm shock mostly fed the leaders.** Paytm's average share fell from 13.1% (Oct–Dec 2023) to 7.0% (Oct–Dec 2024). PhonePe and Google Pay gained 3.5 of the 6.1 points (57%), Navi 1.1.
-- **Entry works, slowly.** Navi reached 1% 14 months after its first month in the data and now holds 4.8%; super.money took 11 months and holds 1.7%. Together they picked up 69% of the 9.0 points the top two lost since May 2024. WhatsApp Pay is at 0.8% although its onboarding limit was lifted in Dec 2024.
-- **A freeze would bind on PhonePe, hardly on Google Pay.** With the market growing 2.23% a month and existing users 1.11%, a freeze from Jan 2027 brings PhonePe to 30% in 39 months (Mar 2030) and Google Pay in 7 (Jul 2027). But Google Pay's own growth is already 1.06% a month, so it reaches 30% in about 7 months with no cap at all; at its current growth PhonePe would need 312 months. A straight-line trend of the last 24 months tells the same story: Google Pay around Jul 2027, PhonePe around Apr 2038.
+**SQ1 · Is there a duopoly problem?**
+
+- **Two apps carry 77.8% of UPI payments.** In Sep 2026 PhonePe handled 45.6% and Google Pay 32.2% of listed-app volume; on NPCI's 3-month measure both have been above 30% in all 74 months tracked.
+- **Concentration is easing, but less on value.** HHI is 3,211, down from 3,905 in May 2024 and far above the 1,800 'highly concentrated' line. Since then the top two lost 9.0 points of volume share but only 4.9 points of value share; they still hold 81.4% of value.
+
+**SQ2 · Can competition fix it without the cap?**
+
+- **The Paytm shock mostly fed the leaders.** Paytm's average share fell from 13.1% (Oct–Dec 2023) to 7.0% (Oct–Dec 2024); PhonePe and Google Pay took 3.5 of the 6.1 points (57%).
+- **Entrants are growing, in small payments.** Navi and super.money took 13.2% and 3.2% of the market's growth in the last 12 months and now hold 6.5% of volume, but only 2.5% of value: their average payment is ₹483 against ₹1,281 for the leaders.
+
+**SQ3 · Does the cap work?**
+
+- **The threat has not visibly changed anything.** Moving the deadline in Dec 2022 and Dec 2024 was followed by changes in the top-two trend of +0.09 and -0.30 points a month, no larger than in an ordinary month (placebo p = 0.52 and 0.16).
+- **Enforced, a freeze is slow for PhonePe and feeds Google Pay.** A freeze from Jan 2027 brings PhonePe to 30% in 39 months (Mar 2030); with the slower growth of the last 6 months, 72 months. Google Pay would receive 31% of the new business PhonePe gives up, delaying its own fall to 30% from 9 to 20 months.
+
+**SQ4 · Is the cap enough?**
+
+- **It binds on one firm.** With no cap at all, Google Pay reaches 30% in 7–10 months by three methods; PhonePe needs at least 139 months, or never.
+- **It targets outage risk only indirectly.** PhonePe carries about 15.2 million payments an hour on average; at 30% the largest app would carry 10.0 million, 34% fewer, while the two leaders together still carry 25.9 million. **Verdict:** on this evidence the cap alone is not enough; the gap table lists what it leaves out.
 <!-- findings:end -->
 
-<sub>Every number above is written by `notebooks/04_cap_scenarios.ipynb` from [`results/key_numbers.json`](results/key_numbers.json).</sub>
+<sub>Every number above is written by `notebooks/06_gaps_and_verdict.ipynb` from [`results/key_numbers.json`](results/key_numbers.json), logged in [`results/claims.csv`](results/claims.csv) and recomputed independently by [`verify/independent_check.py`](verify/independent_check.py).</sub>
 
-## ❓ Research question
+## ✅ Hypotheses
 
-> **Is NPCI's 30% market-share cap an effective and proportionate way to prevent monopoly in UPI's app layer?**
-
-- In **November 2020**, NPCI's circular OC-97 capped every third-party UPI app at 30% of UPI transaction volume (on a 3-month rolling basis); a procedure of **25 March 2021** added alert bands and an onboarding freeze for apps above the cap.
-- Apps already above the cap were given until December 2022. The deadline was then **pushed back twice**, first to December 2024 and then to December 2026.
-- The cap now falls due on **31 December 2026**. Bank apps are exempt.
-
-## ✅ Hypotheses from the project brief
+Each hypothesis has a rule fixed before the numbers were applied. "Supported" means the rule is met in this data, not that a cause is proven.
 
 <!-- hypotheses:start -->
-| # | Hypothesis | Rule | Evidence | Verdict |
-|---|---|---|---|---|
-| H1 | Concentration has fallen since mid-2024 but the market is still highly concentrated | HHI now below its peak and above 1,800 | HHI 3,905 in May 2024, 3,211 in Sep 2026 | **Supported** |
-| H2 | When Paytm lost share in 2024, most of it went to the two leaders, not to small apps | PhonePe and Google Pay gained more than half of Paytm's lost points | Paytm −6.1 points; leaders +3.5 (57%) | **Supported** |
-| H3 | New entrants with an existing user base (Navi, super.money) did more to reduce concentration than the threat of the cap | Navi and super.money gained more than half of the points the top two lost since their peak | Top two −9.0 points since May 2024; Navi and super.money +6.2 (69%) | **Consistent (descriptive only: the threat of the cap cannot be measured in this data)** |
-| H4 | An onboarding freeze would cut the leaders' growth slowly, because existing users are protected | Central scenario takes more than 12 months to reach 30% | PhonePe 39 months; Google Pay 7 months | **Partly: slow for PhonePe, fast for Google Pay** |
+| # | SQ | Hypothesis | Rule | Evidence | Verdict |
+|---|---|---|---|---|---|
+| H1 | SQ1 | Concentration has fallen since its 2024 peak but is still high, and it has fallen less on value than on volume | HHI below its peak and above 1,800; top-two share fell fewer points on value than on volume since May 2024 | HHI 3,905 → 3,211; top-two share −9.0 points on volume, −4.9 on value | **Supported** |
+| H2 | SQ2 | When Paytm lost share in 2024, most of it went to the two leaders, not to small apps | PhonePe and Google Pay gained more than half of Paytm's lost points | Paytm −6.1 points; leaders +3.5 (57%) | **Supported** |
+| H3 | SQ2 | New entrants' gains are real but concentrated in small payments | Navi and super.money take a larger share of the market's growth than of the market, and their value share is less than half their volume share | 16.4% of the last 12 months' growth against 6.5% of volume; 2.5% of value; average payment ₹483 against ₹1,281 | **Supported** |
+| H4 | SQ3 | The threat of the cap did not restrain the leaders: moving the deadline left no visible change in their trend | At the central 9-month window, neither deferral's change in the top-two trend is larger than 90% of placebo months, and neither is followed by faster gains | Dec 2022: +0.09 points a month, placebo p = 0.52; Dec 2024: -0.30 points a month, placebo p = 0.16 | **Supported** |
+| H5 | SQ3 | A freeze on PhonePe alone would partly feed Google Pay | Google Pay is the largest single recipient of the new business PhonePe gives up | Google Pay 31%, then Navi 22%, Paytm 19%; Google Pay reaches 30% after 20 months instead of 9 | **Supported** |
+| H6 | SQ4 | In practice the cap binds on one firm | With no cap, one leader reaches 30% within 12 months by all three methods and the other needs more than 60 months (or never) by all three | Google Pay 7–10 months; PhonePe 139 months to never | **Supported** |
 <!-- hypotheses:end -->
 
 ## 🧭 Pipeline
 
 ```mermaid
 flowchart LR
-    A[("Data<br/>NPCI files")] --> B["Cleaning<br/>notebook 01"]
-    B --> C["Metrics<br/>notebooks 02, 03"]
-    C --> D["Scenarios<br/>notebook 04"]
-    D --> E[["Figures and results<br/>→ README"]]
+    A[("NPCI files")] --> B["01 Cleaning"]
+    B --> C["02 SQ1<br/>Concentration"]
+    C --> D["03 SQ2<br/>Competition"]
+    D --> E["04–05 SQ3<br/>Cap effect"]
+    E --> F["06 SQ4<br/>Gaps and verdict"]
+    F --> G[["README · claims.csv"]]
+    G --> H{{"verify/<br/>independent check"}}
 ```
 
 ## 🧪 Methods
 
-| Question | Method | Notebook | Output |
-|---|---|---|---|
-| Can the data be trusted? | Internal consistency checks; cross-checks against an independent compilation and news reports | [01](notebooks/01_data_cleaning.ipynb) | `data_checks.csv` |
-| How concentrated is the app layer, and which way is it moving? | Volume and value shares; HHI, CR2–CR4 and equivalent firms; robustness on value, third-party apps only and NPCI's national total | [02](notebooks/02_concentration.ipynb) | fig01, fig02, `concentration_monthly.csv` |
-| Where do the leaders stand against the cap? | 3-month rolling share against the SOP alert bands; months in each band | [02](notebooks/02_concentration.ipynb) | fig03, `cap_band_months.csv` |
-| Is the market contestable? | Paytm shock: average shares Oct–Dec 2023 against Oct–Dec 2024 | [03](notebooks/03_contestability.ipynb) | fig04, `paytm_shift.csv` |
-| Can new apps grow? | Entrant share paths, months to 1% share, yearly share mobility index | [03](notebooks/03_contestability.ipynb) | fig05, `entrants.csv`, `mobility_index.csv` |
-| What would enforcing the cap do? | Onboarding-freeze share path, half-rate onboarding variant, sensitivity grid, no-cap linear trend | [04](notebooks/04_cap_scenarios.ipynb) | fig06, fig07, `scenario_*.csv`, `no_cap_trend.csv` |
+| SQ | Question | Method | Notebook | Output |
+|---|---|---|---|---|
+| – | Can the data be trusted? | Internal consistency checks; cross-checks against an independent compilation and news reports | [01](notebooks/01_data_cleaning.ipynb) | `data_checks.csv` |
+| SQ1 | How concentrated, and which way is it moving? | Volume and value shares; HHI, CR2–CR4, equivalent firms; robustness on value, third-party apps only and NPCI's national total; average payment size | [02](notebooks/02_concentration.ipynb) | fig01–03, fig08, `concentration_monthly.csv`, `ticket_sizes.csv` |
+| SQ2 | Can competition fix it? | Paytm shock (average shares Oct–Dec 2023 against Oct–Dec 2024); entrant paths; share of the last 12 months' volume growth; value against volume; 12-month mobility index | [03](notebooks/03_contestability.ipynb) | fig04–05, `paytm_shift.csv`, `entrants.csv`, `growth_share.csv`, `mobility_index.csv` |
+| SQ3 | What would enforcement do? | Onboarding-freeze share path (frozen growth capped at the app's own growth), half-rate variant, growth-window and sensitivity grid, no-cap trend | [04](notebooks/04_cap_scenarios.ipynb) | fig06–07, `scenario_*.csv`, `no_cap_trend.csv` |
+| SQ3 | Has the threat worked; where do frozen users go? | Segmented-trend tests at the Nov 2020 announcement and both deferrals, judged against placebo months; whole-market diversion model | [05](notebooks/05_cap_effect.ipynb) | fig09–10, `event_tests.csv`, `diversion_*.csv` |
+| SQ4 | Is it enough? | No-cap timing by three methods; payments per hour on the largest app; gap table; hypothesis verdicts | [06](notebooks/06_gaps_and_verdict.ipynb) | `no_cap_methods.csv`, `outage_exposure.csv`, `gaps.csv`, `hypotheses.csv`, `claims.csv` |
 
 ## 🖼️ Results
 
 | | |
 |:---:|:---:|
-| [![Shares](figures/fig01_shares.png)](figures/fig01_shares.png)<br/>**Shares.** Monthly volume share of the three largest apps and of everyone else. | [![HHI](figures/fig02_hhi.png)](figures/fig02_hhi.png)<br/>**Concentration.** HHI with three robustness checks and the US guideline lines. |
-| [![Cap bands](figures/fig03_cap_bands.png)](figures/fig03_cap_bands.png)<br/>**Cap tracker.** The leaders' 3-month rolling share against NPCI's alert bands. | [![Paytm shift](figures/fig04_paytm_shift.png)](figures/fig04_paytm_shift.png)<br/>**Paytm shock.** Where Paytm's lost share went after the RBI action. |
-| [![Entrants](figures/fig05_entrants.png)](figures/fig05_entrants.png)<br/>**Entrants.** Share paths of Navi, super.money, BHIM and WhatsApp Pay. | [![Cap scenarios](figures/fig06_cap_scenarios.png)](figures/fig06_cap_scenarios.png)<br/>**Freeze scenarios.** Central case, half-rate variant and no-cap trend. |
-| [![Scenario grid](figures/fig07_scenario_grid.png)](figures/fig07_scenario_grid.png)<br/>**Sensitivity.** Months to 30% across market and existing-user growth. | |
+| [![Shares](figures/fig01_shares.png)](figures/fig01_shares.png)<br/>**SQ1 · Shares.** Monthly volume share of the three largest apps and of everyone else. | [![HHI](figures/fig02_hhi.png)](figures/fig02_hhi.png)<br/>**SQ1 · Concentration.** HHI with three robustness checks and the US guideline lines. |
+| [![Volume vs value](figures/fig08_volume_vs_value.png)](figures/fig08_volume_vs_value.png)<br/>**SQ1 · Volume against value.** The top two's share by transactions and by rupees. | [![Cap bands](figures/fig03_cap_bands.png)](figures/fig03_cap_bands.png)<br/>**SQ1 · Cap tracker.** The leaders' 3-month rolling share against NPCI's alert bands. |
+| [![Paytm shift](figures/fig04_paytm_shift.png)](figures/fig04_paytm_shift.png)<br/>**SQ2 · Paytm shock.** Where Paytm's lost share went after the RBI action. | [![Entrants](figures/fig05_entrants.png)](figures/fig05_entrants.png)<br/>**SQ2 · Entrants.** Share paths of Navi, super.money, BHIM and WhatsApp Pay. |
+| [![Event tests](figures/fig09_event_tests.png)](figures/fig09_event_tests.png)<br/>**SQ3 · Deferrals.** The top-two trend either side of each deferral, against placebo months. | [![Cap scenarios](figures/fig06_cap_scenarios.png)](figures/fig06_cap_scenarios.png)<br/>**SQ3 · Freeze scenarios.** Central case, half-rate variant and no-cap trend. |
+| [![Diversion](figures/fig10_diversion.png)](figures/fig10_diversion.png)<br/>**SQ3 · Where frozen users go.** Leaders' shares with no freeze, PhonePe frozen, both frozen. | [![Scenario grid](figures/fig07_scenario_grid.png)](figures/fig07_scenario_grid.png)<br/>**SQ3 · Sensitivity.** Months to 30% across market and existing-user growth. |
 
-Every chart is also saved as SVG in [`figures/`](figures/), and every table behind it as CSV in [`results/`](results/).
+Every chart is also saved as SVG in [`figures/`](figures/), and every table behind it as CSV in [`results/`](results/). The gap table is [`results/gaps.csv`](results/gaps.csv).
+
+## 🔁 How every number is checked twice
+
+1. **Computed twice, by different code.** [`verify/independent_check.py`](verify/independent_check.py) rebuilds every headline number from the data **without importing `src/`** (its own shares, HHI, rolling shares, freeze loop, event regressions and diversion simulation) and fails if any result differs from `results/key_numbers.json`. It also reads PhonePe's and Google Pay's volumes straight from the raw NPCI Excel files for three months.
+2. **Every claim traced.** Each number in *Key findings* is inserted from `key_numbers.json` and logged in [`results/claims.csv`](results/claims.csv); the check confirms each printed number appears in this README and matches the JSON.
+3. **Tests.** `tests/` covers the metrics, the freeze formula against a month-by-month loop, the event test, the diversion model and edge cases such as a share of exactly 30%.
+4. **Automatic.** [GitHub Actions](.github/workflows/verify.yml) reruns all notebooks, the independent check and the tests on every push, and fails if the rerun changes any committed result.
+5. **External.** The data are cross-checked against India Dispatch's independent table and against figures printed in news reports (notebook 01).
 
 ## 🗂️ Repository structure
 
@@ -85,16 +126,21 @@ upi-cap-analysis/
 │   └── processed/            monthly app panel, national totals, app-name mapping
 ├── notebooks/
 │   ├── 01_data_cleaning.ipynb
-│   ├── 02_concentration.ipynb
-│   ├── 03_contestability.ipynb
-│   └── 04_cap_scenarios.ipynb
+│   ├── 02_concentration.ipynb        SQ1
+│   ├── 03_contestability.ipynb       SQ2
+│   ├── 04_cap_scenarios.ipynb        SQ3
+│   ├── 05_cap_effect.ipynb           SQ3
+│   └── 06_gaps_and_verdict.ipynb     SQ4, hypotheses, README
 ├── src/
-│   ├── metrics.py            shares, rolling share, HHI, CR2/CR3/CR4, equivalent firms, mobility
-│   ├── scenarios.py          cap projection maths
+│   ├── metrics.py            shares, rolling share, HHI, CRk, mobility, payment size, share of growth
+│   ├── scenarios.py          freeze maths and the market-wide diversion model
+│   ├── eventstudy.py         segmented trend test with placebo months
 │   └── plotting.py           shared chart style and save helper
+├── verify/independent_check.py   second, independent computation of every headline number
 ├── figures/                  PNG (200 dpi) and SVG for every chart
-├── results/                  CSV tables and key_numbers.json
-├── tests/test_metrics.py     small sanity tests
+├── results/                  CSV tables, key_numbers.json and claims.csv
+├── tests/                    unit tests
+├── .github/workflows/verify.yml
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -108,17 +154,19 @@ cd upi-cap-analysis
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# run the notebooks 01 to 04 in order (or open them in Jupyter and use Restart & Run All)
+# run the notebooks 01 to 06 in order (or open them in Jupyter and use Restart & Run All)
 jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb
 
+python verify/independent_check.py
 pytest
 ```
 
 ## 📚 Data and sources
 
-- **App-wise monthly data:** [NPCI UPI ecosystem statistics](https://www.npci.org.in/product/ecosystem-statistics/upi), *UPI Applications* tables, volume (million) and value (₹ crore) per app.
+- **App-wise monthly data:** [NPCI UPI ecosystem statistics](https://www.npci.org.in/product/ecosystem-statistics/upi), *UPI Applications* tables, volume (million) and value (₹ crore) per app. The latest month in the public mirror is September 2026.
 - **National UPI totals:** [NPCI UPI product statistics](https://www.npci.org.in/product/upi/product-statistics).
 - **The rule:** [NPCI circular OC-97, 5 Nov 2020](https://www.npci.org.in/PDF/npci/upi/circular/2020/OC-97-Guidelines-for-TPAPs-in-UPI.pdf) and the [standard operating procedure of 25 Mar 2021](https://www.npci.org.in/PDF/npci/upi/circular/2021/standard-operating-procedure-sop%E2%80%93market-share-cap-for-third-party-application-providers-tpap.pdf).
+- **Policy context:** [Business Standard, 30 Nov 2026](https://www.business-standard.com/amp/industry/banking/mdr-delay-clouds-decision-on-dec-31-deadline-for-upi-market-share-cap-126113001181_1.html), on a likely third deferral while the merchant discount rate on UPI has yet to return.
 - **Cross-checks:** [India Dispatch, UPI app market share](https://data.indiadispatch.com/payments/upi-app-market-share) (CC BY 4.0) and figures printed by news outlets, listed with links in `data/raw/external_checks.csv`.
 
 NPCI's website blocks automated downloads, so the raw files come from public mirrors of the same NPCI tables. Where each file came from, and the problems found in it, are listed in [`data/raw/SOURCES.md`](data/raw/SOURCES.md); every check and its result is in [`results/data_checks.csv`](results/data_checks.csv).
@@ -127,10 +175,12 @@ NPCI's website blocks automated downloads, so the raw files come from public mir
 
 - **Shares as reported.** Shares divide by the total of NPCI's listed apps, the base NPCI uses for app shares. The cap refers to total UPI volume, which differs slightly; the robustness check with NPCI's national total gives a slightly lower HHI.
 - **Payer-side volume.** NPCI counts a payment for the app that starts it, so apps strong on the receiving or merchant side look smaller than they are.
+- **No user counts.** NPCI publishes transactions, not users, so "new users" in the scenarios are inferred from volume growth.
 - **Names and types.** App names are merged by rule, and an app counts as a bank app if its name says so; the full mapping is in `data/processed/app_names.csv`.
-- **The scenarios are illustrative.** Existing-user growth is assumed, not observed; growth rates are held constant; users do not react (for example by moving to another app); and the formula uses a monthly share while NPCI judges a 3-month average.
-- **Descriptive, not causal.** The Paytm comparison shows net share changes, not where individual users went, and no result here estimates what caused a change.
-- **No price data.** UPI was free for users and almost all merchants until October 2026, so market power cannot be measured through prices.
+- **The scenarios are illustrative.** Existing-user growth is assumed, not observed; growth rates are held constant; users do not react; and the formula uses a monthly share while NPCI judges a 3-month average. Results are shown for 6-, 12- and 24-month growth estimates because they differ.
+- **The event tests are weak by design.** A deferral is a non-event for users, there are only 76 months, and in Dec 2024 the deferral and the lifting of WhatsApp Pay's onboarding limit fell on the same day. A test that finds no change is "no evidence of an effect", not proof of none.
+- **Descriptive, not causal.** The Paytm comparison and the share-of-growth figures show net changes, not where individual users went.
+- **No price data.** UPI carries no merchant discount rate for almost all payments, so market power cannot be measured through prices, and apps' payment revenue is outside this data.
 
 ## 📄 License
 
