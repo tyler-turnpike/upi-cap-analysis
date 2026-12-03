@@ -32,6 +32,6 @@ F7,"gaps|no_cap_months|Google Pay|fastest, months",{:.0f},10
 F7,"gaps|no_cap_months|Google Pay|slowest, months",{:.0f},11
 F7,scenarios|months_from_latest_own_growth_no_cap_6m|Google Pay,{:.0f},12
 F7,"gaps|no_cap_months|PhonePe|fastest, months",{:.0f},139
-F8,gaps|largest_per_hour_mn,{:.1f},15.2
+F8,gaps|largest_per_hour_mn,{:.1f},15.1
 F8,gaps|at_cap_cut_pct,{:.0f},34
 F8,gaps|two_at_cap_per_hour_mn,{:.1f},19.9

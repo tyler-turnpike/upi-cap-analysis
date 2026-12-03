@@ -292,7 +292,7 @@ for scenario, frozen in [("no freeze", set()), ("A: PhonePe frozen", {"PhonePe"}
 # ---------------------------------------------------------------- SQ4 gaps
 G = KEY["gaps"]
 days = pd.Timestamp(last).days_in_month
-check("SQ4: PhonePe payments per hour, million", vol[last]["PhonePe"] / days / 24, G["largest_per_hour_mn"], R2)
+check("SQ4: PhonePe payments per hour, million", vol[last]["PhonePe"] / days / 24, G["largest_per_hour_mn"], 0.00051)
 check("SQ4: an app at 30%, payments per hour", 0.30 * total(last) / days / 24, G["at_cap_per_hour_mn"], R2)
 check("SQ4: cut at 30%", 100 * (1 - 30 / share("PhonePe", last)), G["at_cap_cut_pct"], R0)
 check("SQ4: two apps at 30%, payments per hour", 0.60 * total(last) / days / 24, G["two_at_cap_per_hour_mn"], R2)

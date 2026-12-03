@@ -49,7 +49,7 @@
 **SQ4 · Is the cap enough? No.**
 
 - **The cap really bites on only one company.** Even with no cap, Google Pay falls to 30% on its own within about 10–11 months (12 on the last 6 months' growth); PhonePe would take at least 139 months, or never.
-- **It only indirectly lowers outage risk.** PhonePe processes about 15.2 million payments an hour. Capping it at 30% would cut that by 34%, but two apps at 30% would still carry 19.9 million an hour (an argument from the numbers, not a measured effect).
+- **It only indirectly lowers outage risk.** PhonePe processes about 15.1 million payments an hour. Capping it at 30% would cut that by 34%, but two apps at 30% would still carry 19.9 million an hour (an argument from the numbers, not a measured effect).
 
 **Verdict**
 
