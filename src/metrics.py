@@ -132,9 +132,34 @@ def months_between(start: pd.Timestamp, end: pd.Timestamp) -> int:
 
 
 def mobility_index(share: pd.DataFrame) -> pd.Series:
-    """Yearly mobility: 0.5 x sum over apps of |change in average share| from the year before."""
-    yearly = share.groupby(share.index.year).mean()
-    return 0.5 * yearly.diff().abs().sum(axis=1, min_count=1).iloc[1:]
+    """Mobility between consecutive 12-month windows: 0.5 x sum over apps of |change in average share|.
+
+    Windows are counted back from the last month, so every window holds exactly 12 months
+    (with data ending in Sep 2026 they run Oct-Sep). Leftover months at the start are not used,
+    so a part-year is never compared with a full year. Each value is labelled with the last
+    month of its window.
+    """
+    n_windows = len(share) // 12
+    rows = share.iloc[len(share) - 12 * n_windows:]
+    window_id = np.repeat(np.arange(n_windows), 12)
+    averages = rows.groupby(window_id).mean()
+    averages.index = rows.index[11::12]
+    return 0.5 * averages.diff().abs().sum(axis=1, min_count=1).iloc[1:]
+
+
+def ticket_size(volume: pd.DataFrame, value: pd.DataFrame) -> pd.DataFrame:
+    """Average payment size in rupees: value (Rs crore) / volume (million) x 10; NaN where volume is 0."""
+    return 10 * value / volume.where(volume > 0)
+
+
+def growth_share(volume: pd.DataFrame, months: int = 12) -> pd.Series:
+    """Each app's % share of the market's volume growth over the last `months` months.
+
+    (app volume now - app volume `months` ago) / (total now - total `months` ago) x 100.
+    Shares add up to 100; an app that shrank has a negative share.
+    """
+    change = volume.iloc[-1] - volume.iloc[-1 - months]
+    return 100 * change / change.sum()
 
 
 def months_per_year(index: pd.DatetimeIndex) -> pd.Series:
