@@ -26,8 +26,11 @@ F6,scenarios|grid_months_range|PhonePe|0,{},14
 F6,cap_effect|diversion_gp_pct_by_split|last 12 months' growth (central),{:.0f},31
 F6,cap_effect|diversion_gp_pct_by_split|last 24 months' growth,{:.0f},39
 F6,cap_effect|diversion_gp_pct_by_split|current market share,{:.0f},60
-F6,cap_effect|diversion_month_at_cap|A: PhonePe frozen|Google Pay,{},Jun 2028
-F6,cap_effect|diversion_month_at_cap|no freeze|Google Pay,{},Aug 2027
+F6,cap_effect|real_rule|gp_first_month_at_cap,{},Aug 2027
+F6,cap_effect|real_rule|gp_share_min_while_pp_frozen_pct,{:.0f},28
+F6,cap_effect|real_rule|gp_share_max_while_pp_frozen_pct,{:.0f},30
+F6,cap_effect|real_rule|pp_month_at_cap,{},Dec 2030
+F6,cap_effect|real_rule|gp_share_at_pp_cap_no_freeze_pct,{:.0f},24
 F7,"gaps|no_cap_months|Google Pay|fastest, months",{:.0f},10
 F7,"gaps|no_cap_months|Google Pay|slowest, months",{:.0f},11
 F7,scenarios|months_from_latest_own_growth_no_cap_6m|Google Pay,{:.0f},12

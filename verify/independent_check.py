@@ -289,6 +289,50 @@ for scenario, frozen in [("no freeze", set()), ("A: PhonePe frozen", {"PhonePe"}
         check(f"SQ3: diversion {scenario}, {app} month at 30%", label, E["diversion_month_at_cap"][scenario][app])
         check(f"SQ3: diversion {scenario}, {app} months from Sep 2026", t, E["diversion_months_from_latest"][scenario][app])
 
+# ---------------------------------------------------------------- SQ3 the rule as written (scenario C), own simulation
+R = E["real_rule"]
+exempt = set(panel.loc[panel["app_type"] == "bank", "app"]) | {"Others"}
+state = dict(v0)
+past = [dict(v0)] * 3
+path_c = [dict(state)]
+for step in range(1, 121):
+    new_total = g_m * sum(state.values())
+    add = {a: theta[a] * new_total for a in apps}
+    frozen = set()
+    if step >= 4:
+        tot3 = sum(sum(h.values()) for h in past[-3:])
+        frozen = {a for a in apps if a not in exempt and sum(h[a] for h in past[-3:]) / tot3 > 0.30}
+    freed = 0.0
+    for a in frozen:
+        allowed = min(g_e, add[a] / state[a]) * state[a]
+        freed += add[a] - allowed
+        add[a] = allowed
+    wts = {a: (max(theta[a], 0) if a not in frozen else 0.0) for a in apps}
+    wsum = sum(wts.values())
+    state = {a: state[a] + add[a] + freed * wts[a] / wsum for a in apps}
+    past.append(dict(state))
+    path_c.append(dict(state))
+
+
+def roll3(path: list[dict], app: str, t: int) -> float:
+    window = [path[max(i, 0)] for i in range(t - 2, t + 1)]
+    return 100 * sum(w[app] for w in window) / sum(sum(w.values()) for w in window)
+
+
+def first_roll_at_30(path: list[dict], app: str):
+    return next((t for t in range(len(path)) if roll3(path, app, t) <= 30), None)
+
+
+path_none = simulate(set())
+pp_c, gp_c = first_roll_at_30(path_c, "PhonePe"), first_roll_at_30(path_c, "Google Pay")
+label = lambda t: (pd.Timestamp(last) + pd.DateOffset(months=t)).strftime("%b %Y")
+check("SQ3: rule as written, PhonePe month at 30%", label(pp_c), R["pp_month_at_cap"])
+check("SQ3: rule as written, Google Pay first month at 30%", label(gp_c), R["gp_first_month_at_cap"])
+gp_band = [roll3(path_c, "Google Pay", t) for t in range(gp_c, pp_c + 1)]
+check("SQ3: rule as written, Google Pay min while PhonePe frozen", min(gp_band), R["gp_share_min_while_pp_frozen_pct"], R2)
+check("SQ3: rule as written, Google Pay max while PhonePe frozen", max(gp_band), R["gp_share_max_while_pp_frozen_pct"], R2)
+check("SQ3: no freeze, Google Pay share when PhonePe reaches 30%", roll3(path_none, "Google Pay", pp_c), R["gp_share_at_pp_cap_no_freeze_pct"], R2)
+
 # ---------------------------------------------------------------- SQ4 gaps
 G = KEY["gaps"]
 days = pd.Timestamp(last).days_in_month
