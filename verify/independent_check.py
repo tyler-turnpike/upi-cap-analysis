@@ -326,7 +326,7 @@ for row in claims.itertuples():
 leftover = block
 for printed in sorted(set(claims["printed"]), key=len, reverse=True):  # whole numbers only, never digits inside a longer number
     leftover = re.sub(r"(?<![\d.,])" + re.escape(printed) + r"(?![\d]|[.,]\d)", " ", leftover)
-leftover = re.sub(r"\b(?:SQ|F)\d\b|\b(?:19|20)\d\d\b", " ", leftover)  # labels and calendar years
+leftover = re.sub(r"\b(?:SQ|F|H)\d\b|\b(?:19|20)\d\d\b", " ", leftover)  # labels and calendar years
 numbers_left = re.findall(r"\d+(?:[.,]\d+)*", leftover)
 allowed = {"30", "1,800", "3", "6", "12"}  # the cap, the HHI threshold and fixed window lengths named in the text
 untracked = [x for x in numbers_left if x not in allowed]

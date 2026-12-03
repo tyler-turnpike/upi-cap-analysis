@@ -160,8 +160,3 @@ def growth_share(volume: pd.DataFrame, months: int = 12) -> pd.Series:
     """
     change = volume.iloc[-1] - volume.iloc[-1 - months]
     return 100 * change / change.sum()
-
-
-def months_per_year(index: pd.DatetimeIndex) -> pd.Series:
-    """Number of months of data in each calendar year."""
-    return pd.Series(1, index=index).groupby(index.year).sum()
