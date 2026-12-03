@@ -556,6 +556,20 @@
         "Google Pay": "Jul 2027"
       }
     },
+    "real_rule": {
+      "pp_month_at_cap": "Dec 2030",
+      "gp_first_month_at_cap": "Aug 2027",
+      "gp_share_min_while_pp_frozen_pct": 28.0,
+      "gp_share_max_while_pp_frozen_pct": 29.76,
+      "gp_share_at_pp_cap_rule_pct": 28.0,
+      "gp_share_at_pp_cap_no_freeze_pct": 24.44,
+      "gp_months_frozen_again": 0,
+      "months_frozen": {
+        "PhonePe": 78,
+        "Google Pay": 8
+      },
+      "exempt_apps": 59
+    },
     "diversion_months_from_latest": {
       "no freeze": {
         "PhonePe": null,

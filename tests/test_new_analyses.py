@@ -189,3 +189,36 @@ def test_placebo_excludes_windows_touching_an_event_at_the_edge():
     r_far = es.placebo_test(s, s.index[30], window=6, exclude=[])
     r_edge = es.placebo_test(s, s.index[30], window=6, exclude=[s.index[12]])
     assert r_edge["placebo_months"] < r_far["placebo_months"]
+
+
+# ---------------------------------------------------------------- the rule as written: freeze while above 30%
+def test_rule_paths_without_anyone_above_cap_equals_no_freeze():
+    v0 = pd.Series({"P": 25.0, "G": 25.0, "N": 25.0, "R": 25.0})
+    theta = pd.Series({"P": 0.25, "G": 0.25, "N": 0.25, "R": 0.25})
+    rule, flags = sc.rule_paths(v0, theta, 0.02, 0.01, 12)
+    base = sc.diversion_paths(v0, theta, 0.02, 0.01, [], 12)
+    assert np.allclose(rule, base) and not flags.to_numpy().any()
+
+
+def test_rule_paths_market_grows_at_g_m_and_app_above_cap_is_frozen():
+    v0, theta = _setup()
+    rule, flags = sc.rule_paths(v0, theta, 0.02, 0.01, 24, freeze_from=4)
+    assert np.allclose(rule.sum(axis=1), v0.sum() * 1.02 ** np.arange(25))
+    assert not flags.loc[1:3].to_numpy().any()
+    assert flags.loc[4, "P"] and flags.loc[4, "G"]  # both start above 30%
+
+
+def test_rule_paths_unfreezes_an_app_once_its_share_is_at_the_cap():
+    v0 = pd.Series({"P": 31.0, "R": 69.0})
+    theta = pd.Series({"P": 0.31, "R": 0.69})
+    rule, flags = sc.rule_paths(v0, theta, 0.02, 0.0, 36, exempt=("R",))
+    roll = rule["P"].rolling(3).sum() / rule.sum(axis=1).rolling(3).sum()
+    assert flags["P"].iloc[0] and not flags["P"].all()  # frozen at first, released later
+    assert roll.iloc[3:].max() < 0.312  # held near the cap, never back up to the start
+
+
+def test_rule_paths_refuses_when_nobody_can_take_the_volume():
+    v0 = pd.Series({"P": 40.0, "R": 60.0})
+    theta = pd.Series({"P": 0.4, "R": 0.6})
+    with pytest.raises(ValueError):
+        sc.rule_paths(v0, theta, 0.02, 0.0, 3)

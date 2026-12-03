@@ -172,3 +172,53 @@ def diversion_paths(
         v = v + add + freed * weights
         out.append(v.copy())
     return pd.DataFrame(out, columns=apps)
+
+
+def rule_paths(
+    volume0: pd.Series,
+    growth_share: pd.Series,
+    g_m: float,
+    g_e: float,
+    months: int,
+    freeze_from: int = 1,
+    cap: float = 0.30,
+    window: int = 3,
+    exempt: tuple[str, ...] = (),
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The rule as NPCI wrote it: any app whose 3-month share is above the cap is frozen.
+
+    Same market as diversion_paths (the market grows by g_m; each unfrozen app takes its
+    growth_share of new volume), but who is frozen is decided every month from the apps'
+    shares over the previous `window` months, from step `freeze_from` onwards. A frozen app
+    grows at freeze_growth(g_e, its baseline growth); what it gives up is shared among the
+    apps not frozen that month, in proportion to their positive growth shares. An app whose
+    share falls to the cap is unfrozen and can grow again. The months before the start count
+    as volume0. Apps in `exempt` (bank apps, NPCI's "Others" bucket) are never frozen.
+    Returns (volumes for t = 0..months, frozen flags for t = 1..months).
+    """
+    apps = list(volume0.index)
+    v = volume0.astype(float).to_numpy().copy()
+    theta = growth_share.reindex(apps).fillna(0.0).to_numpy()
+    can_freeze = ~np.isin(apps, list(exempt))
+    history = [v.copy()] * window
+    out, flags = [v.copy()], []
+    for step in range(1, months + 1):
+        new = g_m * v.sum()
+        baseline = theta * new
+        if step >= freeze_from:
+            recent = np.sum(history[-window:], axis=0)
+            frozen = (recent / recent.sum() > cap) & can_freeze
+        else:
+            frozen = np.zeros(len(apps), dtype=bool)
+        add = baseline.copy()
+        for i in np.flatnonzero(frozen):
+            add[i] = freeze_growth(g_e, baseline[i] / v[i]) * v[i]
+        freed = (baseline - add)[frozen].sum()
+        weights = np.where(~frozen, np.clip(theta, 0, None), 0.0)
+        if weights.sum() == 0:
+            raise ValueError("every app that takes new volume is frozen; mark the rest of the market as exempt")
+        v = v + add + freed * weights / weights.sum()
+        history.append(v.copy())
+        out.append(v.copy())
+        flags.append(frozen.copy())
+    return pd.DataFrame(out, columns=apps), pd.DataFrame(flags, columns=apps, index=range(1, months + 1))
